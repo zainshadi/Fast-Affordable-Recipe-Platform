@@ -2,6 +2,8 @@ require("dotenv").config();
 
 const express = require("express");
 const app = express();
+// Do not tell clients which framework the server runs
+app.disable("x-powered-by");
 const PORT = process.env.PORT || 3003;
 
 const session = require("express-session");
@@ -32,6 +34,9 @@ app.set("views", "./views");
 // Middleware
 // =========================
 
+// Static files are served before the session, so they never load or create one
+app.use(express.static("public"));
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
@@ -47,9 +52,6 @@ app.use((req, res, next) => {
     res.locals.currentPath = req.path;
     next();
 });
-
-// Static files
-app.use(express.static("public"));
 
 // =========================
 // Routes

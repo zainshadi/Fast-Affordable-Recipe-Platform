@@ -12,6 +12,10 @@ const showRecipe = (req, res) => {
         recipe => recipe.id === recipeId
     );
 
+    if (!selectedRecipe) {
+        return res.status(404).send("Recipe not found");
+    }
+
     res.render("recipe", {
         recipe: selectedRecipe
     });

@@ -15,6 +15,16 @@ const toMinutes = (text) => {
     return value;
 };
 
+// Quickest first. Recipes without a readable time go to the end.
+const sortByTime = (recipes) => {
+    const rank = (recipe) => {
+        const minutes = toMinutes(recipe.time);
+        return minutes === null ? Number.MAX_SAFE_INTEGER : minutes;
+    };
+
+    return [...recipes].sort((a, b) => rank(a) - rank(b));
+};
+
 // An empty or invalid limit means "no filter".
 const filterByMaxTime = (recipes, maxTime) => {
     const limit = Number.parseInt(maxTime, 10);
@@ -23,13 +33,16 @@ const filterByMaxTime = (recipes, maxTime) => {
         return recipes;
     }
 
-    return recipes.filter((recipe) => {
+    const quick = recipes.filter((recipe) => {
         const minutes = toMinutes(recipe.time);
         return minutes !== null && minutes <= limit;
     });
+
+    return sortByTime(quick);
 };
 
 module.exports = {
     toMinutes,
+    sortByTime,
     filterByMaxTime
 };

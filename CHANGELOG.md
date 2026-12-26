@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 ### Added
-- Filter on the recipe list by maximum preparation time.
+- Filter on the recipe list by maximum preparation time, quickest first.
 - Docker and Docker Compose environment.
 - Docker check and unit test workflows.
 - Dependabot, dependency review and SonarQube project settings.

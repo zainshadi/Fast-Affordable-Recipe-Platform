@@ -1,0 +1,31 @@
+name: SonarQube
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: sonarqube
+jobs:
+  sonar:
+    # Runs on the team laptop, next to the local SonarQube server.
+    # Pull requests from forks and from Dependabot are never run on it.
+    if: >-
+      github.actor != 'dependabot[bot]' &&
+      (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: self-hosted
+    defaults:
+      run:
+        shell: cmd
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests with coverage
+        run: docker run --rm -v "%GITHUB_WORKSPACE%:/app" -v /app/node_modules -w /app node:22 sh -c "npm ci && mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info"
+      - name: Analyse and wait for the quality gate
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          # A pull request keeps the version of its base commit, so "new code" is what the pull request changes
+          PROJECT_VERSION: ${{ github.event.pull_request.base.sha || github.sha }}
+        run: docker run --rm --network fast-affordable-recipe-platform-main_default -e SONAR_HOST_URL=http://sonarqube:9000 -e SONAR_TOKEN -v "%GITHUB_WORKSPACE%:/usr/src" sonarsource/sonar-scanner-cli -Dsonar.qualitygate.wait=true -Dsonar.projectVersion=%PROJECT_VERSION%

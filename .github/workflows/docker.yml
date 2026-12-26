@@ -1,0 +1,24 @@
+name: Docker check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      SESSION_SECRET: ci-only-value
+      SONAR_DB_PASSWORD: ci-only-value
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image and start app with MongoDB
+        run: docker compose up -d --build app mongo
+      - name: Check that the home page responds
+        run: curl --fail --retry 20 --retry-delay 3 --retry-all-errors http://localhost:3003/
+      - name: Show status and logs
+        if: always()
+        run: |
+          docker compose ps
+          docker compose logs app

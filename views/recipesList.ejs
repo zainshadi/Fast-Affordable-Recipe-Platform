@@ -7,6 +7,12 @@
 
 <a href="/create-recipe">+ Add New Recipe</a>
 
+<form method="get" action="/recipes-list">
+    <label for="maxTime">Ready in (minutes):</label>
+    <input type="number" id="maxTime" name="maxTime" min="1" value="<%= maxTime %>">
+    <button type="submit">Filter</button>
+</form>
+
 <ul class="recipe-list">
 
 <% recipes.forEach(recipe => { %>

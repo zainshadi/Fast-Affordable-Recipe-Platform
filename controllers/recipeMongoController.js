@@ -1,4 +1,5 @@
 const Recipe = require("../models/Recipe");
+const { filterByMaxTime } = require("../utils/recipeTime");
 
 // Show the "add recipe" form
 const showCreateForm = (req, res) => {
@@ -57,7 +58,8 @@ const updateRecipe = async (req, res) => {
 const listRecipes = async (req, res) => {
     try {
         const recipes = await Recipe.find();
-        res.render("recipesList", { recipes: recipes });
+        const maxTime = req.query.maxTime || "";
+        res.render("recipesList", { recipes: filterByMaxTime(recipes, maxTime), maxTime: maxTime });
     } catch (error) {
         console.error("List recipes error:", error);
         res.status(500).send("Something went wrong.");

@@ -38,4 +38,7 @@ async function seedAdmin() {
     }
 }
 
-seedAdmin();
+seedAdmin().catch((error) => {
+    console.error("Error:", error);
+    process.exit(1);
+});

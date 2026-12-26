@@ -38,4 +38,7 @@ if (!email || !password) {
     }
 };
 
-createAdmin();
+createAdmin().catch((error) => {
+    console.error("Error creating/updating admin:", error);
+    process.exit(1);
+});

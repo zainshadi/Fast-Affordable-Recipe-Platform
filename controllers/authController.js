@@ -77,7 +77,6 @@ const registerUser = async (req, res) => {
  
         users.push(newUser); 
  
-        console.log("User registered:", newUser.email); 
 */ 
             // Check if email already exists 
         const existingUser = await User.findOne({ email: normalizedEmail }); 
@@ -112,7 +111,6 @@ const adminUser = new AdminUser({
 await adminUser.save(); 
            
  
-        console.log("User registered:", newUser.email); 
         // Register -> Login 
         return res.redirect("/login"); 
  
@@ -156,21 +154,18 @@ const loginUser = async (req, res) => {
 */ 
  
             const normalizedEmail = email.trim().toLowerCase(); 
-            console.log("LOGIN EMAIL:", normalizedEmail); 
  
         // Find user in MongoDB 
        // First check Admin database 
 const admin = await AdminUser.findOne({ 
     email: normalizedEmail 
 }); 
-console.log("ADMIN FOUND:", admin); 
  
 if (admin) { 
     const passwordMatch = await bcrypt.compare( 
         password, 
         admin.password 
     ); 
-    console.log("ADMIN PASSWORD MATCH:", passwordMatch); 
  
     if (!passwordMatch) { 
         return res.status(401).render("login", { 
@@ -186,7 +181,6 @@ if (admin) {
         role: admin.role 
     }; 
  
-    console.log("Admin login successful:", admin.email); 
  
     return req.session.save((err) => { 
         if (err) { 
@@ -232,7 +226,6 @@ if (!passwordMatch) {
             role: user.role 
         }; 
  
-        console.log("Login successful:", user.email); 
  
         // Login -> Dashboard 
         req.session.save((err) => { 

@@ -120,11 +120,6 @@ const handleSubmit = async (req, res) => {
                 });
 
                 await adminUser.save();
-
-                console.log(
-                    "User copied to Admin database:",
-                    adminUser.email
-                );
             }
         }
 
@@ -146,11 +141,6 @@ const handleSubmit = async (req, res) => {
             });
 
             await adminRecipe.save();
-
-            console.log(
-                "Recipe copied to Admin database:",
-                adminRecipe.name
-            );
         }
 
 

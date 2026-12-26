@@ -2,12 +2,13 @@ const express = require("express");
 const router = express.Router();
 
 const submitController = require("../controllers/submitController");
+const { requireLogin } = require("../middleware/authMiddleware");
 
 // Submit Recipe
-router.get("/submit", submitController.showSubmitForm);
-router.post("/submit", submitController.handleSubmit);
+router.get("/submit", requireLogin, submitController.showSubmitForm);
+router.post("/submit", requireLogin, submitController.handleSubmit);
 
 // My Submissions
-router.get("/my-submissions", submitController.showMySubmissions);
+router.get("/my-submissions", requireLogin, submitController.showMySubmissions);
 
 module.exports = router;
